@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# IMR Movie Portal
 
-## Getting Started
+Full-stack movie database portal for the Internet Movies Rental assignment. The application uses Next.js, TypeScript, Supabase, and Tailwind CSS.
 
-First, run the development server:
+## Assignment scope
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Static navbar and company footer
+- Authenticated movie list with title, actors, and release year
+- Administrator-only add, edit, and delete operations
+- Input validation for movie data
+- Supabase database and authentication
+
+## Local setup
+
+1. Install dependencies with `npm install`.
+2. Copy `.env.example` to `.env.local` and add the Supabase values.
+3. Run the SQL migration in `supabase/migrations` against the Supabase project.
+4. Start the application with `npm run dev`.
+
+## Project structure
+
+```text
+src/
+  app/                    Next.js routes and layouts
+  components/layout/      Shared navbar and footer
+  features/auth/          Authentication actions and role checks
+  features/movies/        Movie validation, data access, actions, and UI
+  lib/supabase/           Browser and server Supabase clients
+  types/                  Shared generated database types
+supabase/
+  migrations/             Database schema and row-level security
+  seed.sql                Optional development records
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Required code documentation
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Before submission, each contributor must add their real name and the completion date to the header comments of the files they own. Major sections should have short comments where the purpose is not already clear from the code.
