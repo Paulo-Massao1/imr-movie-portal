@@ -1,13 +1,9 @@
--- IMR Movie Portal database schema.
--- Regular authenticated users can read movies.
--- Administrators can add, edit, and delete movies.
-
-create type public.user_role as enum ('user', 'admin');
-
-create table public.profiles (
-  id uuid primary key references auth.users (id) on delete cascade,
-  role public.user_role not null default 'user'
-);
+-- Author: Paulo Massao
+-- Date: November 27, 2026
+-- This migration creates the database required by the IMR Movie Portal.
+-- Its input is the validated title, actor list, and release year for each movie.
+-- It processes database access through row-level security policies.
+-- Its output is a public movie database that supports the required CRUD operations.
 
 create table public.movies (
   id uuid primary key default gen_random_uuid(),
@@ -16,66 +12,27 @@ create table public.movies (
   release_year integer not null check (release_year between 1888 and 2100)
 );
 
-alter table public.profiles enable row level security;
 alter table public.movies enable row level security;
 
-create policy "Users can read their own profile"
-on public.profiles for select
-to authenticated
-using ((select auth.uid()) = id);
-
-create policy "Authenticated users can read movies"
+create policy "Anyone can view movies"
 on public.movies for select
-to authenticated
+to anon
 using (true);
 
-create policy "Administrators can add movies"
+create policy "Anyone can add movies"
 on public.movies for insert
-to authenticated
-with check (
-  exists (
-    select 1 from public.profiles
-    where profiles.id = (select auth.uid()) and profiles.role = 'admin'
-  )
-);
+to anon
+with check (true);
 
-create policy "Administrators can edit movies"
+create policy "Anyone can edit movies"
 on public.movies for update
-to authenticated
-using (
-  exists (
-    select 1 from public.profiles
-    where profiles.id = (select auth.uid()) and profiles.role = 'admin'
-  )
-)
-with check (
-  exists (
-    select 1 from public.profiles
-    where profiles.id = (select auth.uid()) and profiles.role = 'admin'
-  )
-);
+to anon
+using (true)
+with check (true);
 
-create policy "Administrators can delete movies"
+create policy "Anyone can delete movies"
 on public.movies for delete
-to authenticated
-using (
-  exists (
-    select 1 from public.profiles
-    where profiles.id = (select auth.uid()) and profiles.role = 'admin'
-  )
-);
+to anon
+using (true);
 
-create function public.create_profile_for_new_user()
-returns trigger
-language plpgsql
-security definer set search_path = ''
-as $$
-begin
-  insert into public.profiles (id) values (new.id);
-  return new;
-end;
-$$;
-
-create trigger create_profile_after_signup
-after insert on auth.users
-for each row execute procedure public.create_profile_for_new_user();
+grant select, insert, update, delete on public.movies to anon;
