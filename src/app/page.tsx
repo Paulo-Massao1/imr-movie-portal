@@ -10,8 +10,8 @@ export default function Home() {
         Manage the IMR movie database.
       </h1>
       <p className="max-w-2xl text-lg leading-8 text-zinc-600">
-        Browse movie titles, actors, and release years. Authorized administrators
-        can add, edit, and delete records.
+        Browse movie titles, actors, and release years. Add, edit, and delete
+        records from the movie list.
       </p>
       <Link
         href="/movies"

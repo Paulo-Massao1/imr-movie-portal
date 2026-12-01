@@ -1,37 +1,38 @@
 # IMR Movie Portal
 
-Full-stack movie database portal for the Internet Movies Rental assignment. The application uses Next.js, TypeScript, Supabase, and Tailwind CSS.
+IMR Movie Portal is a full-stack web application for managing a movie catalogue. Users can browse movies and add, edit, or delete records containing a title, cast list, and release year.
 
-## Assignment scope
+## Features
 
-- Static navbar and company footer
-- Authenticated movie list with title, actors, and release year
-- Administrator-only add, edit, and delete operations
-- Input validation for movie data
-- Supabase database and authentication
+- Movie catalogue with title, actors, and release year
+- Create, edit, and delete movie records
+- Validated movie data
+- Custom navigation bar and company footer
+- Responsive web interface
 
-## Local setup
+## Technology
 
-1. Install dependencies with `npm install`.
-2. Copy `.env.example` to `.env.local` and add the Supabase values.
-3. Run the SQL migration in `supabase/migrations` against the Supabase project.
-4. Start the application with `npm run dev`.
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- Supabase
+- Zod
 
-## Project structure
+## Project Structure
 
 ```text
 src/
-  app/                    Next.js routes and layouts
-  components/layout/      Shared navbar and footer
-  features/auth/          Authentication actions and role checks
-  features/movies/        Movie validation, data access, actions, and UI
-  lib/supabase/           Browser and server Supabase clients
-  types/                  Shared generated database types
+  app/                    Application routes and layouts
+  components/layout/      Shared navigation and footer
+  features/movies/        Movie validation, queries, actions, and UI
+  lib/supabase/           Supabase client configuration
+  types/                  Database types
 supabase/
-  migrations/             Database schema and row-level security
-  seed.sql                Optional development records
+  migrations/             Database schema and access policies
 ```
 
-## Required code documentation
+## Authors and Responsibilities
 
-Before submission, each contributor must add their real name and the completion date to the header comments of the files they own. Major sections should have short comments where the purpose is not already clear from the code.
+- **Paulo Massao** - backend development, data validation, and Supabase database
+- **Amanuel** - frontend development, user interface, and responsive styling
