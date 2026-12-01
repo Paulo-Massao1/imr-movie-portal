@@ -11,10 +11,11 @@
 
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
-import { createMovieAction } from "@/features/movies/actions";
+import { createMovieAction, updateMovieAction } from "@/features/movies/actions";
 import { initialMovieActionState, type MovieActionState } from "@/features/movies/types";
+import type { Movie } from "@/types/database.types";
 
-export function MovieForm() {
+export function MovieForm({ movie }: { movie?: Movie }) {
   const [state, setState] = useState<MovieActionState>(initialMovieActionState);
   const [pending, setPending] = useState(false);
   
@@ -26,7 +27,9 @@ export function MovieForm() {
     const formData = new FormData(event.currentTarget);
     setPending(true);
     try {
-      const result = await createMovieAction(initialMovieActionState, formData);
+      const result = movie
+        ? await updateMovieAction(movie.id, initialMovieActionState, formData)
+        : await createMovieAction(initialMovieActionState, formData);
       setState(result);
     } finally {
       setPending(false);
@@ -38,22 +41,22 @@ export function MovieForm() {
       {state.message && <p role="alert" className="text-sm text-red-700">{state.message}</p>}
       <div>
         <label htmlFor="title" className="text-sm font-semibold">Movie title</label>
-        <input id="title" name="title" className={inputClass} aria-invalid={!!state.fieldErrors?.title} aria-describedby={state.fieldErrors?.title ? "title-error" : undefined} />
+        <input id="title" name="title" defaultValue={movie?.title} className={inputClass} aria-invalid={!!state.fieldErrors?.title} aria-describedby={state.fieldErrors?.title ? "title-error" : undefined} />
         {state.fieldErrors?.title && <p id="title-error" className="mt-1 text-sm text-red-700">{state.fieldErrors.title[0]}</p>}
       </div>
       <div>
         <label htmlFor="actors" className="text-sm font-semibold">Actors</label>
         <p id="actors-hint" className="mt-1 text-sm text-zinc-600">Separate names with commas.</p>
-        <input id="actors" name="actors" className={inputClass} aria-invalid={!!state.fieldErrors?.actors} aria-describedby={state.fieldErrors?.actors ? "actors-hint actors-error" : "actors-hint"} />
+        <input id="actors" name="actors" defaultValue={movie?.actors.join(", ")} className={inputClass} aria-invalid={!!state.fieldErrors?.actors} aria-describedby={state.fieldErrors?.actors ? "actors-hint actors-error" : "actors-hint"} />
         {state.fieldErrors?.actors && <p id="actors-error" className="mt-1 text-sm text-red-700">{state.fieldErrors.actors[0]}</p>}
       </div>
       <div>
         <label htmlFor="releaseYear" className="text-sm font-semibold">Release year</label>
-        <input id="releaseYear" name="releaseYear" type="number" className={inputClass} aria-invalid={!!state.fieldErrors?.releaseYear} aria-describedby={state.fieldErrors?.releaseYear ? "year-error" : undefined} />
+        <input id="releaseYear" name="releaseYear" type="number" defaultValue={movie?.release_year} className={inputClass} aria-invalid={!!state.fieldErrors?.releaseYear} aria-describedby={state.fieldErrors?.releaseYear ? "year-error" : undefined} />
         {state.fieldErrors?.releaseYear && <p id="year-error" className="mt-1 text-sm text-red-700">{state.fieldErrors.releaseYear[0]}</p>}
       </div>
       <div className="flex flex-wrap gap-3">
-        <button type="submit" disabled={pending} className="rounded-md bg-zinc-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-zinc-700 disabled:opacity-60">{pending ? "Adding..." : "Add movie"}</button>
+        <button type="submit" disabled={pending} className="rounded-md bg-zinc-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-zinc-700 disabled:opacity-60">{pending ? "Saving..." : movie ? "Save changes" : "Add movie"}</button>
         <Link href="/movies" className="rounded-md border border-zinc-300 px-4 py-2.5 text-sm font-semibold text-zinc-700 hover:bg-zinc-50">Cancel</Link>
       </div>
     </form>

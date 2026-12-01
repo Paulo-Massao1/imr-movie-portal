@@ -35,4 +35,4 @@ supabase/
 ## Authors and Responsibilities
 
 - **Paulo Massao** - backend development, data validation, and Supabase database
-- **Amanuel** - frontend development, user interface, and responsive styling
+- **Amanuel Tesfatsion** - frontend development, user interface, and responsive styling
