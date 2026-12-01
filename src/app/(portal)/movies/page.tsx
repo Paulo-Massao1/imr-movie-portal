@@ -11,6 +11,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { DeleteMovieButton } from "@/components/delete-movie-button";
 import type { Movie } from "@/types/database.types";
 
 export default function MoviesPage() {
@@ -61,6 +62,14 @@ export default function MoviesPage() {
               <h2 className="mt-2 text-xl font-semibold text-zinc-900">{movie.title}</h2>
               <p className="mt-5 text-xs font-semibold uppercase tracking-wide text-zinc-500">Actors</p>
               <p className="mt-2 text-sm leading-6 text-zinc-700">{movie.actors.join(", ")}</p>
+              <Link href={`/movies/${movie.id}/edit`} className="mt-5 inline-block text-sm font-semibold text-blue-700 hover:underline">
+                Edit <span className="sr-only">{movie.title}</span>
+              </Link>
+              <DeleteMovieButton
+                id={movie.id}
+                title={movie.title}
+                onDeleted={(id) => setMovies((currentMovies) => currentMovies.filter((item) => item.id !== id))}
+              />
             </article>
           ))}
         </div>
