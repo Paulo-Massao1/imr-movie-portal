@@ -19,18 +19,65 @@ IMR Movie Portal is a full-stack web application for managing a movie catalogue.
 - Supabase
 - Zod
 
+## Getting Started
+
+1. Install the project dependencies:
+
+   ```bash
+   npm install
+   ```
+
+2. Create a file named `.env.local` in the project root. Add the Supabase project URL and publishable key provided by the project team:
+
+   ```text
+   NEXT_PUBLIC_SUPABASE_URL=your_project_url
+   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your_publishable_key
+   ```
+
+   Keep your actual environment file out of Git. The configured Supabase project needs the `movies` table and policies in `supabase/migrations/0001_initial_schema.sql`.
+
+3. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+4. Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+To check the project, run `npm run lint`, `npx tsc --noEmit`, and `npm run build`. To run the production build locally, use `npm start` after the build completes.
+
 ## Project Structure
 
 ```text
 src/
-  app/                    Application routes and layouts
-  components/layout/      Shared navigation and footer
-  features/movies/        Movie validation, queries, actions, and UI
-  lib/supabase/           Supabase client configuration
-  types/                  Database types
+  app/
+    page.tsx                     Home page
+    layout.tsx                   Shared page layout
+    globals.css                  Global styles
+    (portal)/movies/
+      page.tsx                   Movie catalogue
+      new/page.tsx               Add movie page
+      [id]/edit/page.tsx         Edit movie page
+    api/movies/route.ts          API route for the movie list
+  components/
+    layout/
+      navbar.tsx                 Shared navigation
+      footer.tsx                 Company and project information
+    movie-form.tsx               Form shared by add and edit pages
+    delete-movie-button.tsx      Delete confirmation and feedback
+  features/movies/
+    queries.ts                   Read movie records
+    actions.ts                   Create, update, and delete actions
+    schema.ts                    Movie validation
+    types.ts                     Action response types
+  lib/supabase/client.ts         Supabase client configuration
+  types/database.types.ts        Database types
 supabase/
-  migrations/             Database schema and access policies
+  migrations/
+    0001_initial_schema.sql      Database schema and access policies
 ```
+
+The movie list calls the API route, which uses `getMovies()` to read from Supabase. The add, edit, and delete controls use the server actions in `src/features/movies/actions.ts`.
 
 ## Authors and Responsibilities
 
