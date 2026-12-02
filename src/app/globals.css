@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f5f6f8;
+  --foreground: #172033;
 }
 
 @theme inline {
@@ -16,4 +16,10 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* A simple filmstrip accent ties the pages together. */
+.filmstrip {
+  background-image: repeating-linear-gradient(90deg, transparent 0 10px, #e5b650 10px 17px, transparent 17px 27px);
+  height: 5px;
 }
