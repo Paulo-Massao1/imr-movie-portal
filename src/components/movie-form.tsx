@@ -37,7 +37,7 @@ export function MovieForm({ movie }: { movie?: Movie }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="mt-8 space-y-6 rounded-lg border border-zinc-200 bg-white p-6 shadow-sm">
+    <form onSubmit={handleSubmit} noValidate className="mt-8 space-y-6 rounded-xl border border-slate-200 border-t-4 border-t-amber-400 bg-white p-6 shadow-sm sm:p-8">
       {state.message && <p role="alert" className="text-sm text-red-700">{state.message}</p>}
       <div>
         <label htmlFor="title" className="text-sm font-semibold">Movie title</label>
