@@ -18,7 +18,7 @@ import type { Movie } from "@/types/database.types";
 export function MovieForm({ movie }: { movie?: Movie }) {
   const [state, setState] = useState<MovieActionState>(initialMovieActionState);
   const [pending, setPending] = useState(false);
-  
+
   const inputClass = "mt-2 w-full rounded-md border border-zinc-300 px-3 py-2.5 focus:border-zinc-700 focus:outline-2 focus:outline-offset-2 focus:outline-zinc-700";
 
   // The backend action validates and converts the submitted fields.
